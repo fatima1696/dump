@@ -1,0 +1,46 @@
+{
+  "fps": 30,
+  "totalFrames": 1560,
+  "beats": [
+    {
+      "index": 0,
+      "startFrame": 0,
+      "endFrame": 312,
+      "hudBadge": "GRAVITY & MOTION",
+      "caption": "WHY DO OBJECTS FALL DOWNWARD?",
+      "highlight": "DOWNWARD"
+    },
+    {
+      "index": 1,
+      "startFrame": 312,
+      "endFrame": 624,
+      "hudBadge": "CURVED SPACETIME",
+      "caption": "MASS CURVES SPACETIME AROUND IT",
+      "highlight": "SPACETIME"
+    },
+    {
+      "index": 2,
+      "startFrame": 624,
+      "endFrame": 936,
+      "hudBadge": "INERTIA IN ACTION",
+      "caption": "FOLLOWING THE PATH OF LEAST RESISTANCE",
+      "highlight": "LEAST RESISTANCE"
+    },
+    {
+      "index": 3,
+      "startFrame": 936,
+      "endFrame": 1248,
+      "hudBadge": "NO UPWARD PULL",
+      "caption": "NO HIDDEN FORCE PULLING UPWARD",
+      "highlight": "NO HIDDEN FORCE"
+    },
+    {
+      "index": 4,
+      "startFrame": 1248,
+      "endFrame": 1560,
+      "hudBadge": "EVERYDAY PHYSICS",
+      "caption": "EVERY DROP STAYS GROUNDED",
+      "highlight": "GROUNDED"
+    }
+  ]
+}

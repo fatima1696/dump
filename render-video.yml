@@ -1,0 +1,57 @@
+name: Render Vertical Explainer MP4
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies (ffmpeg & espeak-ng)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Python narration tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install edge-tts
+
+      - name: Generate narration audio and caption timing
+        run: python scripts/generate-voiceover.py
+
+      - name: Render 1080x1920 vertical MP4 with Remotion + Three.js
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: npx remotion render src/index.ts ExplainerVideo out/video.mp4 --gl=angle --codec=h264
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: explainer-video-mp4
+          path: out/video.mp4
+          retention-days: 14
