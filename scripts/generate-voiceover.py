@@ -96,8 +96,7 @@ def concat_mp3s(beat_records: list[dict], out_mp3: Path) -> None:
     list_file = out_mp3.parent / "concat_list.txt"
     with open(list_file, "w", encoding="utf-8") as f:
         for rec in beat_records:
-            f.write(f"file '{Path(rec['mp3Path']).resolve()}'
-")
+            f.write(f"file '{Path(rec['mp3Path']).resolve()}'\n")
 
     subprocess.run(
         [
